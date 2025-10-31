@@ -1,20 +1,28 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import * as React from 'react';
+import { ThemeContextProvider } from './assets/Resources/ThemeProvider';
+import { NavigationContainer } from '@react-navigation/native';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import SplashScreen from './assets/Pantallas/D/SplashSC';
+import MainScreen from './assets/Pantallas/D/MainSC';
+import MainForm from './assets/Pantallas/D/MainformSC';
+import LoginScreen from './assets/Pantallas/D/LogginSC';
+import RegisterScreen from './assets/Pantallas/D/RegisterSC';
+
+
+const Stack = createNativeStackNavigator();
 
 export default function App() {
   return (
-    <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <ThemeContextProvider>
+      <NavigationContainer>
+        <Stack.Navigator screenOptions={{ headerShown: false }}>
+          <Stack.Screen name="Inicial" component={SplashScreen} />
+          <Stack.Screen name="MainForm" component={MainForm} />
+          <Stack.Screen name="LoginSC" component={LoginScreen} />
+          <Stack.Screen name="RegisterSC" component={RegisterScreen} />
+          <Stack.Screen name="Main" component={MainScreen} />
+        </Stack.Navigator>
+      </NavigationContainer>
+    </ThemeContextProvider>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
